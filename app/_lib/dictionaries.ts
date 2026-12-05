@@ -11,7 +11,7 @@ export type Dictionary = {
   team: { en: string; title: [string, string]; description: string; members: { name: string; reading: string }[] };
   company: { en: string; title: string; rows: { k: string; v: string }[] };
   contact: { en: string; title: [string, string]; body: string; emailButton: string; emailLabel: string; pending: string };
-  footer: { tagline: string; sitemap: string; rights: string };
+  footer: { tagline: string; sitemap: string; rights: string; copyrightName: string };
 };
 
 const ja: Dictionary = {
@@ -77,10 +77,11 @@ const ja: Dictionary = {
     en: "Company",
     title: "会社概要",
     rows: [
-      { k: "社名", v: "Servant Leader（サーバントリーダー）" },
+      { k: "社名", v: "株式会社サーバントリーダー（Servant Leader）" },
       { k: "事業内容", v: "自社プロダクト開発 / システム・アプリ開発 / ITコンサルティング" },
       { k: "メンバー", v: "3名" },
       { k: "Web", v: "www.servantleader-inc.com" },
+      { k: "お問い合わせ", v: "info@servantleader-inc.com" },
     ],
   },
   contact: {
@@ -95,6 +96,7 @@ const ja: Dictionary = {
     tagline: "自社プロダクト開発からITコンサルティングまで手がける総合ITカンパニー。",
     sitemap: "サイトマップ",
     rights: "All rights reserved.",
+    copyrightName: "株式会社サーバントリーダー",
   },
 };
 
@@ -161,10 +163,11 @@ const en: Dictionary = {
     en: "Company",
     title: "Company profile",
     rows: [
-      { k: "Name", v: "Servant Leader" },
+      { k: "Name", v: "Servant Leader (株式会社サーバントリーダー)" },
       { k: "Business", v: "In-house products / Software & app development / IT consulting" },
       { k: "Members", v: "3" },
       { k: "Web", v: "www.servantleader-inc.com" },
+      { k: "Contact", v: "info@servantleader-inc.com" },
     ],
   },
   contact: {
@@ -179,6 +182,7 @@ const en: Dictionary = {
     tagline: "An IT company from in-house products to IT consulting.",
     sitemap: "Sitemap",
     rights: "All rights reserved.",
+    copyrightName: "Servant Leader",
   },
 };
 

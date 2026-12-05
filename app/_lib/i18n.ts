@@ -7,8 +7,5 @@ export const hasLocale = (value: string): value is Locale =>
 
 export const siteUrl = "https://www.servantleader-inc.com";
 
-/**
- * 問い合わせ先メールアドレス。空文字のあいだは連絡先ボタンを表示しない。
- * TODO: 公開用アドレスが決まったら設定する。
- */
-export const contactEmail = "";
+/** 問い合わせ先メールアドレス。空文字にすると連絡先ボタンを表示しない。 */
+export const contactEmail = "info@servantleader-inc.com";
