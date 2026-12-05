@@ -4,7 +4,7 @@
   --background: #ffffff;
   --foreground: #0b1116;
   --muted: #5b6472;
-  --subtle: #8a93a1;
+  --subtle: #6b7380;
   --border: #e6e8ee;
   --border-strong: #c9ced8;
   --border-blue: #c4e3f4;
@@ -41,7 +41,7 @@
     --background: #0a0d12;
     --foreground: #eef2f7;
     --muted: #9aa3b2;
-    --subtle: #6b7484;
+    --subtle: #8f98a7;
     --border: #1c2230;
     --border-strong: #2a3142;
     --border-blue: #1f3a4c;
@@ -62,7 +62,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), "Hiragino Sans", "Yu Gothic", system-ui,
+  font-family: var(--font-geist-sans), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "palt";
@@ -149,4 +149,17 @@ body {
     var(--accent) 38%,
     color-mix(in srgb, var(--accent) 35%, transparent) 100%
   );
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
 }
