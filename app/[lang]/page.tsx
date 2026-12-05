@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getDictionary } from "../_lib/dictionaries";
-import { hasLocale, siteUrl } from "../_lib/i18n";
+import { contactEmail, hasLocale, siteUrl } from "../_lib/i18n";
 import {
   About,
   Company,
@@ -22,7 +22,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Servant Leader",
+    legalName: "株式会社サーバントリーダー",
     alternateName: "サーバントリーダー",
+    email: contactEmail,
     url: siteUrl,
     logo: `${siteUrl}/icon.svg`,
     description: dict.meta.description,

@@ -404,7 +404,7 @@ export function Footer({ lang, dict }: WithLang) {
       <div className="border-t border-[var(--border)]">
         <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-6 text-[12px] text-[var(--subtle)]">
           <span>
-            © {new Date().getFullYear()} Servant Leader. {dict.footer.rights}
+            © {new Date().getFullYear()} {dict.footer.copyrightName}. {dict.footer.rights}
           </span>
         </div>
       </div>
