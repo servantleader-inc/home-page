@@ -71,6 +71,7 @@ const ja: Dictionary = {
     title: "会社概要",
     rows: [
       { k: "社名", v: "株式会社サーバントリーダー（Servant Leader）" },
+      { k: "代表者", v: "代表取締役社長 森下 剛" },
       { k: "事業内容", v: "自社プロダクト開発 / システム・アプリ開発 / ITコンサルティング" },
       { k: "メンバー", v: "3名" },
       { k: "Web", v: "www.servantleader-inc.com" },
@@ -149,6 +150,7 @@ const en: Dictionary = {
     title: "Company profile",
     rows: [
       { k: "Name", v: "Servant Leader (株式会社サーバントリーダー)" },
+      { k: "Representative", v: "Go Morishita, President and CEO" },
       { k: "Business", v: "In-house products / Software & app development / IT consulting" },
       { k: "Members", v: "3" },
       { k: "Web", v: "www.servantleader-inc.com" },
