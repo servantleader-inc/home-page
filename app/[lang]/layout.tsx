@@ -1,16 +1,22 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
+import { Noto_Sans_JP } from "next/font/google";
 import "../globals.css";
 import { getDictionary } from "../_lib/dictionaries";
 import { hasLocale, locales, siteUrl } from "../_lib/i18n";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-// 日本語グリフ用。latin は Geist が担うので preload しない
+// デザインシステムの書体: Mac / iPhone は Hiragino Sans、それ以外は Noto Sans JP。
+// Hiragino がある環境では使われないので preload しない
 const notoJp = Noto_Sans_JP({ variable: "--font-noto-jp", subsets: ["latin"], preload: false });
 
 export const dynamicParams = false;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e3edf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1631" },
+  ],
+};
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -51,7 +57,7 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoJp.variable} h-full antialiased`}
+      className={`${notoJp.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

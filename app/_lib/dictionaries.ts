@@ -4,10 +4,19 @@ export type Dictionary = {
   meta: { title: string; description: string; ogDescription: string };
   nav: { about: string; services: string; product: string; team: string; company: string; contact: string; menu: string };
   langSwitch: { label: string; target: string };
-  hero: { titleLines: [string, string, string]; lead: string; primary: string; secondary: string };
+  sections: { about: string; services: string; product: string; team: string; company: string; contact: string };
+  hero: { overline: string; titleLines: [string, string, string]; lead: string; primary: string; secondary: string };
   about: { title: [string, string]; description: string; quote: [string, string]; quoteFooter: string; principles: { label: string; title: string; body: string }[] };
   services: { title: [string, string]; description: string; items: { title: string; body: string; scope: string[] }[] };
-  product: { title: [string, string]; description: string; name: string; body: string; points: string[] };
+  product: {
+    title: [string, string];
+    description: string;
+    tag: string;
+    name: string;
+    body: string;
+    points: string[];
+    mock: { nav: string[]; heading: string; rows: { name: string; count: string }[] };
+  };
   team: { title: [string, string]; description: string; members: { name: string; reading: string }[] };
   company: { title: string; rows: { k: string; v: string }[] };
   contact: { title: [string, string]; body: string; emailButton: string; emailLabel: string; pending: string };
@@ -23,7 +32,9 @@ const ja: Dictionary = {
   },
   nav: { about: "私たちについて", services: "事業内容", product: "プロダクト", team: "メンバー", company: "会社概要", contact: "お問い合わせ", menu: "メニュー" },
   langSwitch: { label: "English", target: "en" },
+  sections: { about: "About", services: "Services", product: "Product", team: "Team", company: "Company", contact: "Contact" },
   hero: {
+    overline: "自社プロダクト ・ システム開発 ・ ITコンサルティング",
     titleLines: ["事業のとなりに、", "奉仕する技術", "パートナーを"],
     lead: "Servant Leader は、自社プロダクトの開発から、システム開発、ITコンサルティングまでを一貫して手がける総合ITカンパニーです。つくる力と支える力の両方で、お客様の事業を前に進めます。",
     primary: "ご相談・お問い合わせ",
@@ -54,9 +65,19 @@ const ja: Dictionary = {
   product: {
     title: ["働く人と組織を、", "まっすぐ支える"],
     description: "私たちが自社で開発しているプロダクトです。",
+    tag: "自社プロダクト",
     name: "人材管理システム",
     body: "社員の情報を一か所にまとめ、組織づくりと人材の活用を支えるシステムです。",
     points: ["人材情報の一元管理", "組織づくりの支援"],
+    mock: {
+      nav: ["ホーム", "メンバー", "組織図", "設定"],
+      heading: "メンバー",
+      rows: [
+        { name: "開発部", count: "12名" },
+        { name: "営業部", count: "8名" },
+        { name: "管理部", count: "5名" },
+      ],
+    },
   },
   team: {
     title: ["3人の、", "小さく強いチーム"],
@@ -102,7 +123,9 @@ const en: Dictionary = {
   },
   nav: { about: "About", services: "Services", product: "Product", team: "Team", company: "Company", contact: "Contact", menu: "Menu" },
   langSwitch: { label: "日本語", target: "ja" },
+  sections: { about: "About", services: "Services", product: "Product", team: "Team", company: "Company", contact: "Contact" },
   hero: {
+    overline: "Products · Development · Consulting",
     titleLines: ["Technology that", "serves your business,", "side by side"],
     lead: "Servant Leader is an IT company that builds its own products and delivers software development and IT consulting. We move our clients' businesses forward by both building and supporting.",
     primary: "Get in touch",
@@ -133,9 +156,19 @@ const en: Dictionary = {
   product: {
     title: ["Supporting people", "and organizations"],
     description: "A product we build in-house.",
+    tag: "In-house product",
     name: "Talent management system",
     body: "A system that brings employee information into one place and supports building organizations and making the most of people.",
     points: ["One place for people data", "Support for building teams"],
+    mock: {
+      nav: ["Home", "People", "Org chart", "Settings"],
+      heading: "People",
+      rows: [
+        { name: "Engineering", count: "12" },
+        { name: "Sales", count: "8" },
+        { name: "Operations", count: "5" },
+      ],
+    },
   },
   team: {
     title: ["A small,", "strong team of three"],

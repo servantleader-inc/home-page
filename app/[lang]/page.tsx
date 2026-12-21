@@ -45,7 +45,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <About dict={dict} />
         <Services dict={dict} />
         <Product dict={dict} />
-        <Team dict={dict} />
+        <Team lang={lang} dict={dict} />
         <Company dict={dict} />
         <Contact dict={dict} />
       </main>

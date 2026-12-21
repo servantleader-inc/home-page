@@ -1,6 +1,7 @@
 <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-  <rect width="40" height="40" rx="9" fill="#65BBE9"/>
-  <rect x="10" y="11" width="16" height="4" rx="2" fill="#ffffff"/>
-  <rect x="12" y="18" width="16" height="4" rx="2" fill="#ffffff"/>
-  <rect x="14" y="25" width="16" height="4" rx="2" fill="#ffffff"/>
+  <!-- 仮のアイコン。ロゴが決まるまでの間、ヒーローの「支えるアーチ」を使う -->
+  <rect width="40" height="40" rx="8" fill="#10295A"/>
+  <rect x="8" y="10" width="24" height="3" rx="1.5" fill="#E3EDF8"/>
+  <path d="M9 40V22a5 5 0 0 1 10 0v18Z" fill="#E3EDF8"/>
+  <path d="M21 40V22a5 5 0 0 1 10 0v18Z" fill="#E3EDF8"/>
 </svg>

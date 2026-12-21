@@ -6,30 +6,31 @@ import { contactEmail, type Locale } from "../_lib/i18n";
 type WithDict = { dict: Dictionary };
 type WithLang = WithDict & { lang: Locale };
 
-function LogoMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden className={className}>
-      <rect width="40" height="40" rx="9" fill="#65BBE9" />
-      <rect x="10" y="11" width="16" height="4" rx="2" fill="#ffffff" />
-      <rect x="12" y="18" width="16" height="4" rx="2" fill="#ffffff" />
-      <rect x="14" y="25" width="16" height="4" rx="2" fill="#ffffff" />
-    </svg>
-  );
-}
+/*
+ * 色・文字・角丸はすべてデザインシステムのトークン(globals.css)から取る。
+ * 深い赤(emphasis)はページの顔であるヒーローのボタン 1 か所だけで使う。
+ */
 
-function Logo({ lang }: { lang: Locale }) {
+const container = "mx-auto w-full max-w-[1200px] px-6 md:px-8";
+const sectionPad = "py-16 md:py-24";
+
+// ロゴは未定。決まるまでは本文書体の 700・深い青で社名を組む(デザインシステムの指定)
+function Logo({ lang, onInverse = false }: { lang: Locale; onInverse?: boolean }) {
   return (
-    <Link href={`/${lang}`} className="flex items-center gap-2.5">
-      <LogoMark className="h-7 w-7 shrink-0" />
-      <span className="text-[16px] font-semibold">Servant&nbsp;Leader</span>
+    <Link
+      href={`/${lang}`}
+      className={`sl-nav-link t-heading ${onInverse ? "!text-on-inverse" : "!text-text"}`}
+      lang="en"
+    >
+      Servant Leader
     </Link>
   );
 }
 
-function Arrow({ className = "" }: { className?: string }) {
+function Arrow({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" className={className} fill="none" aria-hidden>
-      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -50,7 +51,7 @@ function LangSwitch({ dict }: WithDict) {
       href={`/${dict.langSwitch.target}`}
       hrefLang={dict.langSwitch.target}
       lang={dict.langSwitch.target}
-      className="text-[13px] text-[var(--muted)] transition-colors hover:text-foreground"
+      className="sl-nav-link t-label"
     >
       {dict.langSwitch.label}
     </Link>
@@ -60,38 +61,32 @@ function LangSwitch({ dict }: WithDict) {
 export function Header({ lang, dict }: WithLang) {
   const items = navItems(dict);
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_88%,transparent)] backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-6">
+    // 半透明やぼかしは使わない(デザインシステム: 色はべた塗り)
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-bg">
+      <div className={`${container} flex h-16 items-center justify-between gap-6`}>
         <Logo lang={lang} />
-        <nav aria-label={dict.nav.menu} className="hidden items-center gap-7 text-[13px] text-[var(--muted)] md:flex">
+        <nav aria-label={dict.nav.menu} className="hidden items-center gap-7 md:flex">
           {items.map((i) => (
-            <a key={i.href} className="transition-colors hover:text-foreground" href={i.href}>
+            <a key={i.href} className="sl-nav-link t-label" href={i.href}>
               {i.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5">
           <span className="hidden sm:inline">
             <LangSwitch dict={dict} />
           </span>
-          <a
-            href="#contact"
-            className="hidden h-9 items-center gap-1.5 rounded-lg bg-[var(--foreground)] px-4 text-[13px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 sm:inline-flex"
-          >
+          <a href="#contact" className="sl-btn sl-btn--primary hidden sm:inline-flex">
             {dict.nav.contact}
-            <Arrow className="h-3 w-3" />
           </a>
           <MobileMenu label={dict.nav.menu}>
-            <nav
-              aria-label={dict.nav.menu}
-              className="absolute right-0 top-11 flex w-56 flex-col rounded-xl border border-[var(--border)] bg-[var(--background)] p-2 text-[14px] shadow-lg"
-            >
+            <nav aria-label={dict.nav.menu} className="sl-card absolute right-0 top-11 flex w-60 flex-col gap-0.5 !p-2">
               {[...items, { href: "#contact", label: dict.nav.contact }].map((i) => (
-                <a key={i.href} href={i.href} className="rounded px-3 py-2.5 hover:bg-[var(--surface)]">
+                <a key={i.href} href={i.href} className="sl-row !h-10 !text-[14px]">
                   {i.label}
                 </a>
               ))}
-              <div className="mt-1 border-t border-[var(--border)] px-3 pt-3 pb-1">
+              <div className="mt-1 border-t border-border px-3 pt-3 pb-1">
                 <LangSwitch dict={dict} />
               </div>
             </nav>
@@ -102,58 +97,68 @@ export function Header({ lang, dict }: WithLang) {
   );
 }
 
-export function Hero({ dict }: WithDict) {
-  const [l1, l2, l3] = dict.hero.titleLines;
+/** 「下から支える」を表す、梁を下から支える 3 本の柱。3 人の創業者と、その上に乗るお客様の事業 */
+function SupportIllustration() {
+  const pillar = { fill: "var(--illust-fill)" };
   return (
-    <section className="relative border-b border-[var(--border)]">
-      <div className="mx-auto w-full max-w-[1200px] px-6 pt-20 pb-24 sm:pt-28 sm:pb-32">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-8">
-            <h1
-              className="text-[36px] leading-[1.2] tracking-[-0.01em] sm:text-[52px] sm:leading-[1.14] md:text-[64px] animate-fade-up"
-              style={{ animationDelay: "0s" }}
-            >
-              {l1}
-              <br />
-              <span className="accent-underline">{l2}</span>
-              <br className="hidden sm:block" />
-              {l3}
-            </h1>
+    <svg viewBox="0 0 480 400" className="h-auto w-full" role="presentation" aria-hidden>
+      <rect width="480" height="400" rx="12" style={{ fill: "var(--accent-subtle)" }} />
+      <rect x="56" y="100" width="368" height="24" rx="4" style={{ fill: "var(--accent)" }} />
+      <path d="M80 400V172a48 48 0 0 1 96 0v228Z" style={pillar} />
+      <path d="M192 400V172a48 48 0 0 1 96 0v228Z" style={{ fill: "var(--accent)" }} />
+      <path d="M304 400V172a48 48 0 0 1 96 0v228Z" style={pillar} />
+    </svg>
+  );
+}
+
+export function Hero({ dict }: WithDict) {
+  const h = dict.hero;
+  const [l1, l2, l3] = h.titleLines;
+  return (
+    <section className="border-b border-border">
+      <div className={`${container} grid items-center gap-12 pt-14 pb-16 md:grid-cols-12 md:gap-8 md:pt-20 md:pb-24`}>
+        <div className="flex flex-col gap-6 md:col-span-7">
+          <p className="t-overline text-text-muted animate-fade-up">{h.overline}</p>
+          <h1 className="t-display animate-fade-up" style={{ animationDelay: "0.04s" }}>
+            {l1}
+            <br />
+            {l2}
+            <br />
+            {l3}
+          </h1>
+          <p className="t-body-lg max-w-xl text-text-muted animate-fade-up" style={{ animationDelay: "0.08s" }}>
+            {h.lead}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-3 animate-fade-up" style={{ animationDelay: "0.12s" }}>
+            {/* このページで唯一の深い赤 */}
+            <a href="#contact" className="sl-btn sl-btn--emphasis sl-btn--lg">
+              {h.primary}
+              <Arrow />
+            </a>
+            <a href="#services" className="sl-btn sl-btn--secondary sl-btn--lg">
+              {h.secondary}
+            </a>
           </div>
-          <div className="flex flex-col gap-8 md:col-span-4 md:pt-4">
-            <p className="max-w-md text-[15px] leading-[1.7] text-[var(--muted)] animate-fade-up" style={{ animationDelay: "0.08s" }}>
-              {dict.hero.lead}
-            </p>
-            <div className="flex flex-col gap-2 animate-fade-up" style={{ animationDelay: "0.12s" }}>
-              <a
-                href="#contact"
-                className="group inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-[var(--foreground)] px-5 text-[14px] font-medium text-[var(--background)] transition-opacity hover:opacity-90"
-              >
-                {dict.hero.primary}
-                <Arrow className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </a>
-              <a href="#services" className="inline-flex w-fit items-center gap-1.5 px-1 py-2 text-[13px] text-[var(--accent-ink)] hover:underline">
-                {dict.hero.secondary}
-                <Arrow className="h-3 w-3" />
-              </a>
-            </div>
-          </div>
+        </div>
+        <div className="mx-auto w-full max-w-[420px] md:col-span-5 md:max-w-none animate-fade-up" style={{ animationDelay: "0.1s" }}>
+          <SupportIllustration />
         </div>
       </div>
     </section>
   );
 }
 
-function SectionHead({ title, description }: { title: React.ReactNode; description?: string }) {
+function SectionHead({ overline, title, description }: { overline: string; title: React.ReactNode; description?: string }) {
   return (
-    <div className="grid gap-8 border-b border-[var(--border)] pb-10 md:grid-cols-12 md:gap-10">
-      <div className="md:col-span-5">
-        <h2 className="text-[28px] leading-tight tracking-[-0.01em] sm:text-[34px] md:text-[38px]">{title}</h2>
+    <div className="grid gap-6 md:grid-cols-12 md:gap-8">
+      <div className="flex flex-col gap-3 md:col-span-6">
+        <p className="t-overline text-text-muted" lang="en">
+          {overline}
+        </p>
+        <h2 className="t-title-lg">{title}</h2>
       </div>
       {description && (
-        <div className="flex flex-col justify-end md:col-span-6 md:col-start-7">
-          <p className="max-w-xl text-[15px] leading-[1.7] text-[var(--muted)]">{description}</p>
-        </div>
+        <p className="t-body-lg max-w-xl self-end text-text-muted md:col-span-6 md:col-start-7">{description}</p>
       )}
     </div>
   );
@@ -169,45 +174,36 @@ function TwoLine({ lines }: { lines: [string, string] }) {
   );
 }
 
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
 export function About({ dict }: WithDict) {
   const a = dict.about;
   return (
-    <section id="about" className="scroll-mt-20">
-      <div className="mx-auto w-full max-w-[1200px] px-6 py-24 sm:py-28">
-        <SectionHead title={<TwoLine lines={a.title} />} description={a.description} />
-        <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-x-10">
-          <blockquote className="md:col-span-5">
-            <p className="text-[22px] font-medium leading-[1.4] tracking-[-0.01em] md:text-[26px]" lang="en">
-              {a.quote[0]}
-              <br />
-              {a.quote[1]}
-            </p>
-            <footer className="mt-4 text-[13px] text-[var(--muted)]">
-              {a.quoteFooter}
-            </footer>
-          </blockquote>
-          <ol className="md:col-span-7">
-            {a.principles.map((p, i) => (
-              <li
-                key={p.label}
-                className={`grid grid-cols-[48px_1fr] items-start gap-6 py-6 ${i !== a.principles.length - 1 ? "border-b border-[var(--border)]" : ""}`}
-              >
-                <span className="font-mono text-[12px] tabular-nums text-[var(--subtle)]">0{i + 1}</span>
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-[18px] font-medium">{p.title}</span>
-                    {p.title !== p.label.replace(".", "") && (
-                      <span className="font-mono text-[12px] text-[var(--subtle)]" lang="en">
-                        {p.label}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[14px] leading-[1.7] text-[var(--muted)]">{p.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+    <section id="about" className="scroll-mt-16">
+      <div className={`${container} ${sectionPad}`}>
+        <SectionHead overline={dict.sections.about} title={<TwoLine lines={a.title} />} description={a.description} />
+        <blockquote className="mt-12 border-l-[3px] border-accent pl-6">
+          <p className="t-title md:text-[24px] md:leading-[32px]" lang="en">
+            {a.quote[0]} {a.quote[1]}
+          </p>
+          <footer className="t-caption mt-2 text-text-muted">{a.quoteFooter}</footer>
+        </blockquote>
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {a.principles.map((p, i) => (
+            <li key={p.label} className="sl-card flex flex-col gap-3 !p-6">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="t-mono text-text-muted">{num(i)}</span>
+                {p.title !== p.label.replace(".", "") && (
+                  <span className="t-caption text-text-muted" lang="en">
+                    {p.label}
+                  </span>
+                )}
+              </div>
+              <h3 className="t-title">{p.title}</h3>
+              <p className="t-body text-text-muted">{p.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -216,20 +212,18 @@ export function About({ dict }: WithDict) {
 export function Services({ dict }: WithDict) {
   const s = dict.services;
   return (
-    <section id="services" className="scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface)]">
-      <div className="mx-auto w-full max-w-[1200px] px-6 py-24 sm:py-28">
-        <SectionHead title={<TwoLine lines={s.title} />} description={s.description} />
-        <ul className="mt-4">
+    <section id="services" className="scroll-mt-16 border-t border-border bg-bg-subtle">
+      <div className={`${container} ${sectionPad}`}>
+        <SectionHead overline={dict.sections.services} title={<TwoLine lines={s.title} />} description={s.description} />
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {s.items.map((item, i) => (
-            <li key={item.title} className="grid grid-cols-1 gap-y-6 border-b border-[var(--border)] py-10 md:grid-cols-12 md:gap-x-10">
-              <div className="md:col-span-4">
-                <p className="font-mono text-[12px] tabular-nums text-[var(--subtle)]">0{i + 1}</p>
-                <h3 className="mt-3 text-[22px] leading-tight md:text-[24px]">{item.title}</h3>
-              </div>
-              <p className="text-[15px] leading-[1.7] text-[var(--muted)] md:col-span-5">{item.body}</p>
-              <ul className="flex flex-wrap gap-1.5 self-start md:col-span-3 md:justify-end">
+            <li key={item.title} className="sl-card flex flex-col gap-4 !p-6 md:!p-8">
+              <span className="t-mono text-text-muted">{num(i)}</span>
+              <h3 className="t-title">{item.title}</h3>
+              <p className="t-body flex-1 text-text-muted">{item.body}</p>
+              <ul className="flex flex-wrap gap-1.5 pt-2">
                 {item.scope.map((sc) => (
-                  <li key={sc} className="rounded-md border border-[var(--border-strong)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--muted)]">
+                  <li key={sc} className="sl-tag sl-tag--accent">
                     {sc}
                   </li>
                 ))}
@@ -242,40 +236,106 @@ export function Services({ dict }: WithDict) {
   );
 }
 
+/** 人材管理システムの画面を、デザインシステムの部品で簡略化して描いたもの */
+function ProductMock({ mock }: { mock: Dictionary["product"]["mock"] }) {
+  return (
+    <div aria-hidden className="flex overflow-hidden rounded-[var(--radius-lg)] border border-border bg-bg">
+      <div className="hidden w-[132px] shrink-0 flex-col gap-1 bg-inverse p-3 sm:flex">
+        <div className="mb-3 flex gap-1 px-1 pt-1">
+          <span className="h-2 w-2 rounded-full bg-inverse-border" />
+          <span className="h-2 w-2 rounded-full bg-inverse-border" />
+          <span className="h-2 w-2 rounded-full bg-inverse-border" />
+        </div>
+        {mock.nav.map((n, i) => (
+          <div
+            key={n}
+            className={`t-caption rounded-[var(--radius-sm)] px-2.5 py-2 ${
+              i === 1 ? "bg-bg font-bold text-text" : "text-on-inverse-muted"
+            }`}
+          >
+            {n}
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <div className="flex items-center justify-between">
+          <span className="t-heading">{mock.heading}</span>
+          <span className="sl-btn sl-btn--primary !h-7 !px-3 !text-[12px]">+</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {mock.rows.map((r, i) => (
+            <div key={r.name} className="sl-card flex flex-col gap-2 !p-3">
+              <span className="t-caption text-text-muted">{r.name}</span>
+              <span className={`h-2 rounded-full ${i === 0 ? "bg-accent" : "bg-bg-selected"}`} style={{ width: `${[72, 52, 36][i]}%` }} />
+            </div>
+          ))}
+        </div>
+        <div className="sl-card flex flex-col !p-1">
+          {mock.rows.map((r, i) => (
+            <div key={r.name} className={`flex items-center gap-3 px-3 py-2.5 ${i ? "border-t border-border" : ""}`}>
+              <span className="h-6 w-6 shrink-0 rounded-full bg-accent-subtle" />
+              <span className="t-label flex-1">{r.name}</span>
+              <span className="sl-tag sl-tag--outline">{r.count}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Product({ dict }: WithDict) {
   const p = dict.product;
   return (
-    <section id="product" className="scroll-mt-20">
-      <div className="mx-auto w-full max-w-[1200px] px-6 py-24 sm:py-28">
-        <SectionHead title={<TwoLine lines={p.title} />} description={p.description} />
-        <div className="mt-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 md:p-12">
-          <h3 className="text-[26px] tracking-[-0.01em] md:text-[32px]">{p.name}</h3>
-          <p className="mt-4 max-w-2xl text-[15px] leading-[1.7] text-[var(--muted)]">{p.body}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            {p.points.map((pt) => (
-              <li key={pt} className="flex items-center gap-2 text-[14px]">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                {pt}
-              </li>
-            ))}
-          </ul>
+    <section id="product" className="scroll-mt-16 border-t border-border">
+      <div className={`${container} ${sectionPad}`}>
+        <SectionHead overline={dict.sections.product} title={<TwoLine lines={p.title} />} description={p.description} />
+        <div className="sl-card mt-12 grid items-center gap-10 !p-6 md:grid-cols-12 md:gap-8 md:!p-12">
+          <div className="flex flex-col gap-4 md:col-span-5">
+            <span className="sl-tag sl-tag--accent w-fit">{p.tag}</span>
+            <h3 className="t-title-lg">{p.name}</h3>
+            <p className="t-body-lg text-text-muted">{p.body}</p>
+            <ul className="mt-2 flex flex-col gap-2">
+              {p.points.map((pt) => (
+                <li key={pt} className="t-body flex items-center gap-3">
+                  <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-accent" fill="none" aria-hidden>
+                    <path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="md:col-span-7">
+            <ProductMock mock={p.mock} />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export function Team({ dict }: WithDict) {
+export function Team({ dict, lang }: WithLang) {
   const t = dict.team;
   return (
-    <section id="team" className="scroll-mt-20 border-t border-[var(--border)] bg-[var(--surface)]">
-      <div className="mx-auto w-full max-w-[1200px] px-6 py-24 sm:py-28">
-        <SectionHead title={<TwoLine lines={t.title} />} description={t.description} />
+    <section id="team" className="scroll-mt-16 border-t border-border bg-bg-subtle">
+      <div className={`${container} ${sectionPad}`}>
+        <SectionHead overline={dict.sections.team} title={<TwoLine lines={t.title} />} description={t.description} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-3">
           {t.members.map((m) => (
-            <li key={m.name} className="flex flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--background)] p-6">
-              <span className="text-[20px] font-medium">{m.name}</span>
-              <span className="text-[13px] text-[var(--muted)]">{m.reading}</span>
+            <li key={m.name} className="sl-card flex items-center gap-4 !p-6">
+              <span
+                aria-hidden
+                className="t-title flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-accent"
+              >
+                {m.name.charAt(0)}
+              </span>
+              <span className="flex flex-col">
+                <span className="t-title">{m.name}</span>
+                <span className="t-caption text-text-muted" lang={lang === "ja" ? "en" : "ja"}>
+                  {m.reading}
+                </span>
+              </span>
             </li>
           ))}
         </ul>
@@ -287,14 +347,17 @@ export function Team({ dict }: WithDict) {
 export function Company({ dict }: WithDict) {
   const c = dict.company;
   return (
-    <section id="company" className="scroll-mt-20">
-      <div className="mx-auto w-full max-w-[1200px] px-6 py-24 sm:py-28">
-        <SectionHead title={c.title} />
-        <dl className="mt-4 border-b border-[var(--border)]">
-          {c.rows.map((r) => (
-            <div key={r.k} className="grid grid-cols-1 gap-y-1 border-t border-[var(--border)] py-5 md:grid-cols-12 md:gap-x-10 md:py-6">
-              <dt className="text-[13px] text-[var(--subtle)] md:col-span-3">{r.k}</dt>
-              <dd className="text-[15px] leading-[1.7] md:col-span-9">{r.v}</dd>
+    <section id="company" className="scroll-mt-16 border-t border-border">
+      <div className={`${container} ${sectionPad}`}>
+        <SectionHead overline={dict.sections.company} title={c.title} />
+        <dl className="sl-card mt-12 !p-0">
+          {c.rows.map((r, i) => (
+            <div
+              key={r.k}
+              className={`grid grid-cols-1 gap-y-1 px-6 py-4 md:grid-cols-12 md:gap-x-8 md:px-8 md:py-5 ${i ? "border-t border-border" : ""}`}
+            >
+              <dt className="t-label text-text-muted md:col-span-3 md:pt-[3px]">{r.k}</dt>
+              <dd className="t-body md:col-span-9">{r.v}</dd>
             </div>
           ))}
         </dl>
@@ -306,33 +369,34 @@ export function Company({ dict }: WithDict) {
 export function Contact({ dict }: WithDict) {
   const c = dict.contact;
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] bg-[#0b1116] text-[#eef2f7]">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 py-24 sm:py-28 md:grid-cols-12 md:gap-10">
-        <div className="md:col-span-7">
-          <h2 className="text-[30px] leading-[1.25] tracking-[-0.01em] sm:text-[42px] md:text-[48px]">
+    // 深い青の大きな面(デザインシステム: 大きな面に使ってよいのは地・面・深い青)
+    <section id="contact" className="scroll-mt-16 bg-inverse text-on-inverse">
+      <div className={`${container} ${sectionPad} grid gap-10 md:grid-cols-12 md:gap-8`}>
+        <div className="flex flex-col gap-4 md:col-span-7">
+          <p className="t-overline text-on-inverse-muted" lang="en">
+            {dict.sections.contact}
+          </p>
+          <h2 className="t-title-lg md:text-[40px] md:leading-[52px]">
             <TwoLine lines={c.title} />
           </h2>
-          <p className="mt-6 max-w-xl text-[15px] leading-[1.7] text-[#c3cad4]">{c.body}</p>
-          <div className="mt-8">
-            {contactEmail ? (
-              <a
-                href={`mailto:${contactEmail}`}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#65bbe9] px-6 text-[14px] font-medium text-[#0b1116] transition-opacity hover:opacity-90"
-              >
-                {c.emailButton}
-                <Arrow className="h-3.5 w-3.5" />
-              </a>
-            ) : (
-              <p className="text-[14px] text-[#c3cad4]">{c.pending}</p>
-            )}
-          </div>
+          <p className="t-body-lg max-w-xl text-on-inverse-muted">{c.body}</p>
         </div>
-        {contactEmail && (
-          <dl className="self-end rounded-xl border border-[#2a3142] p-5 text-[13px] md:col-span-5">
-            <dt className="text-[13px] text-[#9aa3b2]">{c.emailLabel}</dt>
-            <dd className="mt-2 font-mono">{contactEmail}</dd>
-          </dl>
-        )}
+        <div className="flex flex-col justify-end gap-4 md:col-span-5">
+          {contactEmail ? (
+            <>
+              <a href={`mailto:${contactEmail}`} className="sl-btn sl-btn--on-inverse sl-btn--lg w-full sm:w-fit">
+                {c.emailButton}
+                <Arrow />
+              </a>
+              <dl className="flex items-baseline gap-3">
+                <dt className="t-caption text-on-inverse-muted">{c.emailLabel}</dt>
+                <dd className="t-mono !text-[14px] !leading-[24px]">{contactEmail}</dd>
+              </dl>
+            </>
+          ) : (
+            <p className="t-body text-on-inverse-muted">{c.pending}</p>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -340,18 +404,18 @@ export function Contact({ dict }: WithDict) {
 
 export function Footer({ lang, dict }: WithLang) {
   return (
-    <footer className="border-t border-[var(--border)]">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 py-16 md:grid-cols-12 md:gap-10">
-        <div className="flex flex-col gap-5 md:col-span-6">
+    <footer className="border-t border-border bg-bg">
+      <div className={`${container} grid gap-10 py-12 md:grid-cols-12 md:gap-8 md:py-16`}>
+        <div className="flex flex-col gap-3 md:col-span-6">
           <Logo lang={lang} />
-          <p className="max-w-sm text-[13px] leading-[1.7] text-[var(--muted)]">{dict.footer.tagline}</p>
+          <p className="t-body max-w-sm text-text-muted">{dict.footer.tagline}</p>
         </div>
         <nav aria-label={dict.footer.sitemap} className="flex flex-col gap-3 md:col-span-4">
-          <p className="text-[13px] text-[var(--subtle)]">{dict.footer.sitemap}</p>
-          <ul className="grid grid-cols-2 gap-2 text-[13px] text-[var(--muted)]">
+          <p className="t-label text-text">{dict.footer.sitemap}</p>
+          <ul className="grid grid-cols-2 gap-2">
             {[...navItems(dict), { href: "#contact", label: dict.nav.contact }].map((i) => (
               <li key={i.href}>
-                <a href={i.href} className="transition-colors hover:text-foreground">
+                <a href={i.href} className="sl-nav-link t-label">
                   {i.label}
                 </a>
               </li>
@@ -359,26 +423,24 @@ export function Footer({ lang, dict }: WithLang) {
           </ul>
         </nav>
         <div className="flex flex-col gap-3 md:col-span-2">
-          <p className="text-[13px] text-[var(--subtle)]">Language</p>
-          <ul className="flex flex-col gap-2 text-[13px] text-[var(--muted)]">
+          <p className="t-label text-text">Language</p>
+          <ul className="flex flex-col gap-2">
             <li>
-              <Link href="/ja" hrefLang="ja" lang="ja" aria-current={lang === "ja" ? "page" : undefined} className="transition-colors hover:text-foreground">
+              <Link href="/ja" hrefLang="ja" lang="ja" aria-current={lang === "ja" ? "page" : undefined} className="sl-nav-link t-label">
                 日本語
               </Link>
             </li>
             <li>
-              <Link href="/en" hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined} className="transition-colors hover:text-foreground">
+              <Link href="/en" hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined} className="sl-nav-link t-label">
                 English
               </Link>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-[var(--border)]">
-        <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-6 text-[12px] text-[var(--subtle)]">
-          <span>
-            © {new Date().getFullYear()} {dict.footer.copyrightName}. {dict.footer.rights}
-          </span>
+      <div className="border-t border-border">
+        <div className={`${container} t-caption py-6 text-text-muted`}>
+          © {new Date().getFullYear()} {dict.footer.copyrightName}. {dict.footer.rights}
         </div>
       </div>
     </footer>
