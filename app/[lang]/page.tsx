@@ -1,17 +1,7 @@
 import { notFound } from "next/navigation";
 import { getDictionary } from "../_lib/dictionaries";
 import { contactEmail, hasLocale, siteUrl } from "../_lib/i18n";
-import {
-  About,
-  Company,
-  Contact,
-  Footer,
-  Header,
-  Hero,
-  Product,
-  Services,
-  Team,
-} from "../_components/site";
+import { About, Contact, Footer, Header, Hero, Services, Team } from "../_components/site";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -44,9 +34,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Hero dict={dict} />
         <About dict={dict} />
         <Services dict={dict} />
-        <Product dict={dict} />
-        <Team dict={dict} />
-        <Company dict={dict} />
+        <Team lang={lang} dict={dict} />
         <Contact dict={dict} />
       </main>
       <Footer lang={lang} dict={dict} />

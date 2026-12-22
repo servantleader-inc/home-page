@@ -15,7 +15,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
     >
       <summary
         aria-label={label}
-        className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-[var(--border-strong)]"
+        className="sl-btn sl-btn--secondary !h-9 !w-9 !p-0 list-none"
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
           <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
