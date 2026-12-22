@@ -11,13 +11,15 @@
   --red: #b5352f;
   --ice: #e3edf8;
 
-  /* ロールカラー */
-  --bg: #e3edf8;
-  --bg-subtle: #edf3fa;
+  /* ロールカラー
+   * 地は白、交互の面は色みのない薄い灰(案E)。デザインシステムの氷青の地から変更を提案中 */
+  --bg: #ffffff;
+  --bg-subtle: #edeef0;
   --surface: #ffffff;
-  --bg-hover: #d5e3f3;
-  --bg-selected: #c7d9ee;
-  --border: #bfd0e6;
+  --bg-hover: #e4e6ea;
+  --bg-selected: #d3d6dc;
+  --border: #e1e3e7;
+  --border-strong: #d3d6dc;
   --text: #10295a;
   --text-muted: #3f5479;
   --text-disabled: #8495b3;
@@ -35,8 +37,8 @@
   --on-inverse: #ffffff;
   --on-inverse-muted: #b9c8e0;
   --inverse-border: #2c4373;
-  /* イラストの面(Web 向けに提案中。3 人目の色が決まったら見直す) */
-  --illust-fill: #ffffff;
+  /* ヒーローの柱と梁(Web 向けに提案中) */
+  --pillar: #10295a;
 
   /* 間隔・角丸 */
   --space-1: 4px;
@@ -60,29 +62,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c1631;
-    --bg-subtle: #0f1b3a;
-    --surface: #142247;
+    --bg: #0b1430;
+    --bg-subtle: #121e3e;
+    --surface: #182650;
     --bg-hover: #1b2c58;
     --bg-selected: #233668;
-    --border: #2c3f72;
+    --border: #22325f;
+    --border-strong: #2c3f72;
     --text: #e8eff9;
     --text-muted: #a9b8d3;
     --text-disabled: #5d6e93;
     --accent: #9db9ea;
     --accent-hover: #b6cbf0;
-    --on-accent: #0c1631;
+    --on-accent: #0b1430;
     --accent-subtle: #1f3160;
     --emphasis: #e8746b;
     --emphasis-hover: #ef8d85;
-    --on-emphasis: #0c1631;
+    --on-emphasis: #0b1430;
     --emphasis-subtle: #3a1e2a;
 
-    --inverse: #142247;
+    --inverse: #203569;
     --on-inverse: #e8eff9;
     --on-inverse-muted: #a9b8d3;
     --inverse-border: #2c3f72;
-    --illust-fill: #2c3f72;
+    --pillar: #9db9ea;
 
     color-scheme: dark;
   }
@@ -95,6 +98,7 @@
   --color-bg-hover: var(--bg-hover);
   --color-bg-selected: var(--bg-selected);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
@@ -105,6 +109,7 @@
   --color-on-inverse: var(--on-inverse);
   --color-on-inverse-muted: var(--on-inverse-muted);
   --color-inverse-border: var(--inverse-border);
+  --color-pillar: var(--pillar);
 }
 
 html {
@@ -122,6 +127,11 @@ body {
 
 :lang(ja) {
   line-break: strict;
+}
+
+/* 日本語の見出しは文節で折り返す(対応するブラウザのみ) */
+:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
 }
 
 h1,
@@ -156,6 +166,73 @@ h3 {
     .t-title-lg {
       font-size: 32px;
       line-height: 44px;
+    }
+  }
+  /* ---------- Web の大きな文字(案E。デザインシステムへ提案中) ---------- */
+  .t-hero {
+    font-size: 34px;
+    line-height: 46px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .t-statement {
+    font-size: 36px;
+    line-height: 42px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .t-section {
+    font-size: 30px;
+    line-height: 42px;
+    font-weight: 700;
+  }
+  .t-tile {
+    font-size: 28px;
+    line-height: 38px;
+    font-weight: 700;
+  }
+  .t-lead {
+    font-size: 17px;
+    line-height: 28px;
+  }
+  @media (min-width: 768px) {
+    .t-hero {
+      font-size: 56px;
+      line-height: 72px;
+    }
+    .t-statement {
+      font-size: 72px;
+      line-height: 80px;
+    }
+    .t-section {
+      font-size: 44px;
+      line-height: 56px;
+    }
+    .t-tile {
+      font-size: 36px;
+      line-height: 48px;
+    }
+    .t-lead {
+      font-size: 19px;
+      line-height: 30px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .t-hero {
+      font-size: 72px;
+      line-height: 88px;
+    }
+    .t-statement {
+      font-size: 96px;
+      line-height: 104px;
+    }
+    .t-section {
+      font-size: 56px;
+      line-height: 68px;
+    }
+    .t-tile {
+      font-size: 44px;
+      line-height: 56px;
     }
   }
   .t-title {
@@ -263,11 +340,35 @@ h3 {
   .sl-btn--on-inverse:focus-visible {
     outline-color: var(--on-inverse);
   }
+  /* 丸いボタン(案E。デザインシステムへ提案中) */
+  .sl-btn--pill {
+    border-radius: var(--radius-pill);
+  }
   .sl-btn--lg {
     height: 44px;
     padding: 0 var(--space-6);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 24px;
+  }
+
+  /* 矢印つきの文字リンク(ボタンの横に置く 2 つ目の行き先) */
+  .sl-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .sl-text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .sl-text-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 
   .sl-tag {
@@ -353,19 +454,58 @@ h3 {
   }
 }
 
-@keyframes fade-up {
+/* ---------- ヒーロー: 3 本の柱が伸びて、梁と見出しを持ち上げる ---------- */
+.hero {
+  --pillar-h: 200px;
+}
+@media (min-width: 768px) {
+  .hero {
+    --pillar-h: 320px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    --pillar-h: 400px;
+  }
+}
+@keyframes hero-lift {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--pillar-h));
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
-
-.animate-fade-up {
-  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes hero-rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes hero-red {
+  from {
+    background-color: var(--pillar);
+  }
+  to {
+    background-color: var(--emphasis);
+  }
+}
+.hero-lift {
+  animation: hero-lift 1.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both;
+}
+.hero-pillar {
+  height: var(--pillar-h);
+  border-radius: 999px 999px 0 0;
+  background: var(--pillar);
+  animation: hero-rise 1.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both;
+}
+.hero-pillar--red {
+  background: var(--emphasis);
+  animation:
+    hero-rise 1.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both,
+    hero-red 0.5s ease 2.2s both;
 }
 
 .mobile-menu summary::-webkit-details-marker {
@@ -376,11 +516,13 @@ h3 {
   html {
     scroll-behavior: auto;
   }
-  .animate-fade-up {
+  .hero-lift,
+  .hero-pillar {
     animation: none;
   }
   .sl-btn,
-  .sl-nav-link {
+  .sl-nav-link,
+  .sl-text-link {
     transition: none;
   }
 }

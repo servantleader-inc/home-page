@@ -13,8 +13,8 @@ export const dynamicParams = false;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e3edf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1631" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1430" },
   ],
 };
 
